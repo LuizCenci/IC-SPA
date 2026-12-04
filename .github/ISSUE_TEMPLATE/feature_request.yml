@@ -1,0 +1,17 @@
+name: Sugestão de funcionalidade
+description: Proponha uma melhoria ou nova funcionalidade
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: Qual problema ou necessidade você quer resolver?
+    validations:
+      required: true
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+    validations:
+      required: true
