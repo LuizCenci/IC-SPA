@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { AdSlot } from './components/AdSlot';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
 import { HistoryList } from './components/HistoryList';
 import { ResultCard } from './components/ResultCard';
 import { TripForm } from './components/TripForm';
@@ -62,18 +65,31 @@ function App() {
   };
 
   return (
-    <main>
-      <h1>RotaCerta</h1>
-      <p>Calcule quanto custa sua viagem de carro.</p>
-      <TripForm key={formKey} onCalculate={handleCalculate} initialValue={initialValue} />
-      {failed && (
-        <p role="alert" className="result-card__error">
-          {CALC_ERROR}
-        </p>
-      )}
-      {result && <ResultCard result={result.cost} passengers={result.input.passengers} />}
-      <HistoryList entries={history} onSelect={handleSelect} onClear={handleClear} />
-    </main>
+    <div className="app">
+      <Header />
+      <div className="app__top">
+        <AdSlot position="top" />
+      </div>
+      <main className="app__main">
+        <div className="app__form">
+          <TripForm key={formKey} onCalculate={handleCalculate} initialValue={initialValue} />
+        </div>
+        <div className="app__results">
+          {failed && (
+            <p role="alert" className="app__error">
+              {CALC_ERROR}
+            </p>
+          )}
+          {result && <ResultCard result={result.cost} passengers={result.input.passengers} />}
+          {history.length > 0 && <AdSlot position="inline" />}
+          <HistoryList entries={history} onSelect={handleSelect} onClear={handleClear} />
+        </div>
+        <div className="app__side">
+          <AdSlot position="sidebar" />
+        </div>
+      </main>
+      <Footer />
+    </div>
   );
 }
 

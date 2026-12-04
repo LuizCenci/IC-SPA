@@ -1,4 +1,55 @@
+:root {
+  --asphalt: #1c2430;
+  --asphalt-soft: #2f3a4a;
+  --paper: #eef1ee;
+  --surface: #ffffff;
+  --ink: #1c2430;
+  --muted: #4b5563;
+  --border: #76828f;
+  --sign-green: #0a5c45;
+  --sign-green-dark: #07402f;
+  --line-yellow: #f5c518;
+  --error: #b00020;
+  --focus: #0a4fc4;
+  --radius: 0.5rem;
+  --font-body: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Arial Narrow', 'Franklin Gothic Medium', 'Roboto Condensed', Impact, sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
