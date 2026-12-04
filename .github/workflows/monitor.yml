@@ -1,0 +1,74 @@
+name: Monitoramento
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL a verificar (padrão: vars.APP_URL)'
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  health-check:
+    name: health-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TARGET_URL: ${{ inputs.url || vars.APP_URL }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verificar URL configurada
+        id: config
+        run: |
+          if [ -z "$TARGET_URL" ]; then
+            echo "::notice::APP_URL não definida; monitoramento ignorado"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.config.outputs.skip != 'true'
+        with:
+          persist-credentials: false
+      - name: Verificar disponibilidade
+        id: check
+        if: steps.config.outputs.skip != 'true'
+        continue-on-error: true
+        run: bash scripts/health-check.sh "$TARGET_URL"
+      - name: Abrir ou comentar issue de indisponibilidade
+        if: steps.config.outputs.skip != 'true' && steps.check.outcome == 'failure'
+        run: |
+          gh label create monitoramento --color B60205 --description "Alertas de indisponibilidade" || true
+          NOW=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          BODY="Aplicação indisponível em $TARGET_URL
+          Data/hora: $NOW
+          Execução: $RUN_URL"
+          ISSUE=$(gh issue list --label monitoramento --state open --json number -q '.[0].number')
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body "$BODY"
+          else
+            gh issue create --title "🚨 Aplicação indisponível: $TARGET_URL" --label monitoramento --body "$BODY"
+          fi
+      - name: Fechar issue após recuperação
+        if: steps.config.outputs.skip != 'true' && steps.check.outcome == 'success'
+        run: |
+          ISSUE=$(gh issue list --label monitoramento --state open --json number -q '.[0].number')
+          if [ -n "$ISSUE" ]; then
+            gh issue comment "$ISSUE" --body "✅ Aplicação voltou a responder ($(date -u '+%Y-%m-%d %H:%M:%S UTC')). Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            gh issue close "$ISSUE"
+          fi
+      - name: Resultado
+        if: steps.config.outputs.skip != 'true' && steps.check.outcome == 'failure'
+        run: |
+          echo "Aplicação indisponível" >&2
+          exit 1

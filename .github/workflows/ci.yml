@@ -167,12 +167,15 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Verificação pós-deploy
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
-        run: curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$PAGE_URL" | grep -q RotaCerta
+        run: bash scripts/health-check.sh "$PAGE_URL"
 
   release:
     name: release
