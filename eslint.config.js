@@ -20,7 +20,7 @@ export default tseslint.config(
       sonarjs.configs.recommended,
     ],
     languageOptions: {
-      globals: { ...globals.browser, ...globals.node },
+      globals: globals.browser,
       parserOptions: {
         projectService: true,
         tsconfigRootDir: import.meta.dirname,
@@ -37,6 +37,14 @@ export default tseslint.config(
     rules: {
       'sonarjs/no-duplicate-string': 'off',
     },
+  },
+  {
+    files: ['*.config.{ts,js}', 'e2e/**/*.ts'],
+    languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['e2e/**/*.ts'],
+    rules: { 'react-hooks/rules-of-hooks': 'off' },
   },
   eslintConfigPrettier,
 );
