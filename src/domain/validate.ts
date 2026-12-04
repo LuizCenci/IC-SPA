@@ -48,10 +48,11 @@ function validateField(text: string, rule: FieldRule): { value: number; error?: 
     return rule.required ? { value: 0, error: rule.required } : { value: 0 };
   }
   const value = parseDecimal(text);
-  if (Number.isNaN(value)) {
+  if (!Number.isFinite(value)) {
     return { value, error: INVALID };
   }
-  return { value, error: rule.check(value) };
+  // `|| 0` normaliza -0 para 0
+  return { value: value || 0, error: rule.check(value) };
 }
 
 export function validateTripInput(raw: TripRawInput): ValidationResult {

@@ -70,4 +70,31 @@ describe('validateTripInput', () => {
       },
     });
   });
+
+  it.each(['tolls', 'extraCosts', 'distanceKm'])('rejeita número infinito em %s', (field) => {
+    const result = validateTripInput({ ...raw, [field]: '9'.repeat(400) });
+    expect(result).toEqual({ ok: false, errors: { [field]: 'Valor inválido.' } });
+  });
+
+  it('normaliza -0 para 0 em pedágio e extras', () => {
+    const result = validateTripInput({ ...raw, tolls: '-0', extraCosts: '-0,00' });
+    expect(result).toMatchObject({ ok: true, value: { tolls: 0, extraCosts: 0 } });
+    if (result.ok) {
+      expect(Object.is(result.value.tolls, 0)).toBe(true);
+      expect(Object.is(result.value.extraCosts, 0)).toBe(true);
+    }
+  });
+
+  it('trata entrada só com espaços como vazia', () => {
+    expect(validateTripInput({ ...raw, tolls: '   ' })).toMatchObject({ ok: true });
+    expect(validateTripInput({ ...raw, distanceKm: '   ' })).toEqual({
+      ok: false,
+      errors: { distanceKm: 'Informe a distância.' },
+    });
+  });
+
+  it('aceita passageiros "2.0" como 2', () => {
+    const result = validateTripInput({ ...raw, passengers: '2.0' });
+    expect(result).toMatchObject({ ok: true, value: { passengers: 2 } });
+  });
 });
