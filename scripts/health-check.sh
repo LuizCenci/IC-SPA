@@ -12,6 +12,9 @@ fi
 
 ATTEMPTS="${HEALTH_ATTEMPTS:-3}"
 SLEEP="${HEALTH_SLEEP:-10}"
+if ! [[ "$ATTEMPTS" =~ ^[1-9][0-9]*$ ]]; then
+  ATTEMPTS=3
+fi
 EXPECTED="RotaCerta"
 
 BODY="$(mktemp)"
@@ -50,7 +53,7 @@ check_once() {
   LAST_CONTENT="não"
   LAST_ASSET="não"
 
-  out="$(curl -sS -o "$BODY" -w '%{http_code} %{time_total}' --max-time 15 "$URL" 2>/dev/null)" || rc=$?
+  out="$(curl -sS -o "$BODY" -w '%{http_code} %{time_total}' --max-time 15 --proto '=http,https' -- "$URL" 2>/dev/null)" || rc=$?
   if [ "$rc" -ne 0 ]; then
     if [ "$rc" -eq 28 ]; then
       REASON="timeout"
@@ -80,7 +83,7 @@ check_once() {
   fi
   asset_url="$(resolve_url "$asset_src" "$URL")"
   rc=0
-  asset_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$asset_url" 2>/dev/null)" || rc=$?
+  asset_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 --proto '=http,https' -- "$asset_url" 2>/dev/null)" || rc=$?
   if [ "$rc" -ne 0 ]; then
     if [ "$rc" -eq 28 ]; then
       REASON="asset quebrado (timeout em $asset_url)"

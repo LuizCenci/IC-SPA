@@ -158,6 +158,7 @@ jobs:
     needs: [build, seguranca, e2e]
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -175,6 +176,7 @@ jobs:
       - name: Verificação pós-deploy
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          HEALTH_ATTEMPTS: 6
         run: bash scripts/health-check.sh "$PAGE_URL"
 
   release:
