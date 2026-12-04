@@ -1,0 +1,19 @@
+.history-list {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+}
+
+.history-list ul {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li + li {
+  margin-top: 0.25rem;
+}
+
+.history-list button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+}
