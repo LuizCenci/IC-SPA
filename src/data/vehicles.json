@@ -1,0 +1,7 @@
+[
+  { "id": "popular", "label": "Carro popular (1.0)", "kmPerL": { "gasolina": 13, "etanol": 9 } },
+  { "id": "sedan", "label": "Sedã médio", "kmPerL": { "gasolina": 11, "etanol": 7.7 } },
+  { "id": "suv", "label": "SUV", "kmPerL": { "gasolina": 9, "etanol": 6.3, "diesel": 11 } },
+  { "id": "pickup", "label": "Picape diesel", "kmPerL": { "diesel": 10 } },
+  { "id": "moto", "label": "Moto (até 160 cc)", "kmPerL": { "gasolina": 35, "etanol": 24 } }
+]
