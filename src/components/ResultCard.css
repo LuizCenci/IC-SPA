@@ -1,0 +1,27 @@
+.result-card {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #9aa3ad;
+  border-radius: 0.5rem;
+}
+
+.result-card__list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.result-card__list dd {
+  margin: 0;
+  text-align: right;
+}
+
+.result-card__total {
+  font-weight: 700;
+}
+
+.result-card__error {
+  color: #b00020;
+}

@@ -23,3 +23,7 @@ export function calculateTripCost(input: TripInput): TripCost {
     perKm: round2(total / totalDistanceKm),
   };
 }
+
+export function isUsableCost(cost: TripCost): boolean {
+  return Object.values(cost).every(Number.isFinite);
+}

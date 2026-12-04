@@ -1,4 +1,4 @@
-import { calculateTripCost } from './calculate';
+import { calculateTripCost, isUsableCost } from './calculate';
 import type { TripInput } from './types';
 
 const base: TripInput = {
@@ -77,4 +77,20 @@ describe('calculateTripCost', () => {
     });
     expect(Number.isFinite(r.total)).toBe(true);
   });
+});
+
+describe('isUsableCost', () => {
+  const ok = calculateTripCost(base);
+
+  it('aceita resultado finito', () => {
+    expect(isUsableCost(ok)).toBe(true);
+  });
+
+  it.each(['total', 'fuelLiters', 'fuelCost', 'perPerson', 'perKm'] as const)(
+    'rejeita %s não finito',
+    (field) => {
+      expect(isUsableCost({ ...ok, [field]: Infinity })).toBe(false);
+      expect(isUsableCost({ ...ok, [field]: NaN })).toBe(false);
+    },
+  );
 });
