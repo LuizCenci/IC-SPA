@@ -1,5 +1,11 @@
 describe('vite.config base', () => {
-  afterEach(() => { delete process.env.BASE_PATH; vi.resetModules(); });
+  beforeEach(() => {
+    delete process.env.BASE_PATH;
+  });
+  afterEach(() => {
+    delete process.env.BASE_PATH;
+    vi.resetModules();
+  });
   it('usa "/" por padrão', async () => {
     const { default: config } = await import('./vite.config');
     expect(config.base).toBe('/');

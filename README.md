@@ -5,11 +5,11 @@
 <!-- Badges serão adicionados conforme os workflows forem criados -->
 <!-- ![CI](https://github.com/LuizCenci/IC-SPA/actions/workflows/ci.yml/badge.svg) -->
 
-| Entrega | Link |
-|---|---|
-| Repositório | https://github.com/LuizCenci/IC-SPA |
-| Aplicação publicada | _(será preenchido após o primeiro deploy)_ |
-| Vídeo de apresentação | _(será preenchido na entrega final)_ |
+| Entrega               | Link                                       |
+| --------------------- | ------------------------------------------ |
+| Repositório           | https://github.com/LuizCenci/IC-SPA        |
+| Aplicação publicada   | _(será preenchido após o primeiro deploy)_ |
+| Vídeo de apresentação | _(será preenchido na entrega final)_       |
 
 ---
 
@@ -46,18 +46,18 @@ Funcionalidades planejadas para a primeira versão (MVP):
 
 ## 4. Tecnologias utilizadas
 
-| Camada | Ferramenta | Justificativa |
-|---|---|---|
-| Linguagem | TypeScript | Tipagem estática reduz erros e serve como primeira camada de análise estática |
-| Framework | React | Componentização e ecossistema maduro para SPAs |
-| Build | Vite | Build rápido e geração de artefato estático (`dist/`) |
-| Testes unitários/componentes | Vitest + Testing Library | Integração nativa com Vite e relatório de cobertura |
-| Testes E2E | Playwright | Valida a aplicação no navegador, como o usuário a utiliza |
-| Lint / formatação | ESLint + Prettier | Padronização e detecção de problemas no código |
-| CI/CD | GitHub Actions | Integrado ao repositório, gratuito para repositórios públicos |
-| Segurança | Dependabot, `npm audit`, Dependency Review, CodeQL, Gitleaks | Cobrem dependências, SAST e secret scanning |
-| Hospedagem | GitHub Pages | Gratuito, sem cartão de crédito e integrado ao GitHub Actions |
-| Container (bônus) | Docker + Nginx + GHCR | Imagem da aplicação publicada no GitHub Container Registry |
+| Camada                       | Ferramenta                                                   | Justificativa                                                                 |
+| ---------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| Linguagem                    | TypeScript                                                   | Tipagem estática reduz erros e serve como primeira camada de análise estática |
+| Framework                    | React                                                        | Componentização e ecossistema maduro para SPAs                                |
+| Build                        | Vite                                                         | Build rápido e geração de artefato estático (`dist/`)                         |
+| Testes unitários/componentes | Vitest + Testing Library                                     | Integração nativa com Vite e relatório de cobertura                           |
+| Testes E2E                   | Playwright                                                   | Valida a aplicação no navegador, como o usuário a utiliza                     |
+| Lint / formatação            | ESLint + Prettier                                            | Padronização e detecção de problemas no código                                |
+| CI/CD                        | GitHub Actions                                               | Integrado ao repositório, gratuito para repositórios públicos                 |
+| Segurança                    | Dependabot, `npm audit`, Dependency Review, CodeQL, Gitleaks | Cobrem dependências, SAST e secret scanning                                   |
+| Hospedagem                   | GitHub Pages                                                 | Gratuito, sem cartão de crédito e integrado ao GitHub Actions                 |
+| Container (bônus)            | Docker + Nginx + GHCR                                        | Imagem da aplicação publicada no GitHub Container Registry                    |
 
 > A lista será atualizada conforme o projeto evoluir.
 
@@ -80,14 +80,14 @@ A separação entre **regras de negócio** (funções puras em `src/domain`) e *
 
 Estratégia baseada em um **Git Flow simplificado**:
 
-| Branch | Finalidade | Regras |
-|---|---|---|
-| `main` | Código em produção. Todo merge dispara o deploy. | Protegida: só recebe merge via Pull Request vindo de `develop` (ou `hotfix/*`), com pipeline aprovado |
-| `develop` | Integração das funcionalidades concluídas | Protegida: só recebe merge via Pull Request com pipeline aprovado |
-| `feature/<nome>` | Desenvolvimento de uma funcionalidade | Criada a partir de `develop`, volta para `develop` via PR |
-| `fix/<nome>` | Correção de bug não urgente | Criada a partir de `develop` |
-| `hotfix/<nome>` | Correção urgente em produção | Criada a partir de `main`, volta para `main` e `develop` |
-| `ci/<nome>`, `docs/<nome>` | Mudanças de pipeline ou documentação | Criadas a partir de `develop` |
+| Branch                     | Finalidade                                       | Regras                                                                                                |
+| -------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `main`                     | Código em produção. Todo merge dispara o deploy. | Protegida: só recebe merge via Pull Request vindo de `develop` (ou `hotfix/*`), com pipeline aprovado |
+| `develop`                  | Integração das funcionalidades concluídas        | Protegida: só recebe merge via Pull Request com pipeline aprovado                                     |
+| `feature/<nome>`           | Desenvolvimento de uma funcionalidade            | Criada a partir de `develop`, volta para `develop` via PR                                             |
+| `fix/<nome>`               | Correção de bug não urgente                      | Criada a partir de `develop`                                                                          |
+| `hotfix/<nome>`            | Correção urgente em produção                     | Criada a partir de `main`, volta para `main` e `develop`                                              |
+| `ci/<nome>`, `docs/<nome>` | Mudanças de pipeline ou documentação             | Criadas a partir de `develop`                                                                         |
 
 **Fluxo:**
 
