@@ -1,0 +1,33 @@
+.site-footer {
+  padding: 1.25rem 0;
+  background: var(--asphalt);
+  color: #e5e9ee;
+  font-size: 0.9375rem;
+}
+
+.site-footer p {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 960px) {
+  .site-footer p {
+    padding-inline: 1.5rem;
+  }
+}
+
+.site-footer .site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.site-footer a {
+  color: var(--line-yellow);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--line-yellow);
+}

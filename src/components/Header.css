@@ -1,0 +1,46 @@
+.site-header {
+  position: relative;
+  padding: 1.5rem 0 1.75rem;
+  background: var(--asphalt);
+  color: #fff;
+}
+
+/* faixa central tracejada da pista */
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.5rem;
+  height: 0.25rem;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line-yellow) 0 2rem,
+    transparent 2rem 3.5rem
+  );
+}
+
+.site-header__inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+.site-header__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.site-header__tagline {
+  margin: 0.5rem 0 0;
+  font-size: 1.0625rem;
+  color: #e5e9ee;
+}
+
+@media (min-width: 960px) {
+  .site-header__inner {
+    padding-inline: 1.5rem;
+  }
+}
