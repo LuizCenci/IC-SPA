@@ -1,0 +1,35 @@
+.result-card {
+  max-width: 32rem;
+  padding: 1.25rem;
+  border: 3px solid #fff;
+  border-radius: var(--radius);
+  background: var(--sign-green);
+  box-shadow: 0 0 0 3px var(--sign-green-dark);
+  color: #fff;
+}
+
+.result-card h2 {
+  color: #fff;
+}
+
+.result-card__list {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 1rem;
+  margin: 0;
+}
+
+.result-card__list dd {
+  margin: 0;
+  text-align: right;
+}
+
+.result-card__total {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.result-card :focus-visible {
+  outline-color: #fff;
+}

@@ -1,0 +1,195 @@
+{
+  "updatedAt": "2026-11",
+  "note": "Valores de referência ilustrativos. Confira o preço no posto.",
+  "prices": [
+    {
+      "uf": "AC",
+      "name": "Acre",
+      "gasolina": 7.39,
+      "etanol": 5.49,
+      "diesel": 7.29
+    },
+    {
+      "uf": "AL",
+      "name": "Alagoas",
+      "gasolina": 6.59,
+      "etanol": 4.69,
+      "diesel": 6.49
+    },
+    {
+      "uf": "AP",
+      "name": "Amapá",
+      "gasolina": 6.79,
+      "etanol": 5.19,
+      "diesel": 6.69
+    },
+    {
+      "uf": "AM",
+      "name": "Amazonas",
+      "gasolina": 7.19,
+      "etanol": 5.39,
+      "diesel": 6.99
+    },
+    {
+      "uf": "BA",
+      "name": "Bahia",
+      "gasolina": 6.45,
+      "etanol": 4.55,
+      "diesel": 6.35
+    },
+    {
+      "uf": "CE",
+      "name": "Ceará",
+      "gasolina": 6.38,
+      "etanol": 4.62,
+      "diesel": 6.28
+    },
+    {
+      "uf": "DF",
+      "name": "Distrito Federal",
+      "gasolina": 6.52,
+      "etanol": 4.48,
+      "diesel": 6.42
+    },
+    {
+      "uf": "ES",
+      "name": "Espírito Santo",
+      "gasolina": 6.34,
+      "etanol": 4.52,
+      "diesel": 6.24
+    },
+    {
+      "uf": "GO",
+      "name": "Goiás",
+      "gasolina": 6.18,
+      "etanol": 4.12,
+      "diesel": 6.12
+    },
+    {
+      "uf": "MA",
+      "name": "Maranhão",
+      "gasolina": 6.54,
+      "etanol": 4.74,
+      "diesel": 6.44
+    },
+    {
+      "uf": "MT",
+      "name": "Mato Grosso",
+      "gasolina": 6.29,
+      "etanol": 4.09,
+      "diesel": 6.19
+    },
+    {
+      "uf": "MS",
+      "name": "Mato Grosso do Sul",
+      "gasolina": 6.31,
+      "etanol": 4.21,
+      "diesel": 6.21
+    },
+    {
+      "uf": "MG",
+      "name": "Minas Gerais",
+      "gasolina": 6.27,
+      "etanol": 4.33,
+      "diesel": 6.17
+    },
+    {
+      "uf": "PA",
+      "name": "Pará",
+      "gasolina": 6.88,
+      "etanol": 5.08,
+      "diesel": 6.78
+    },
+    {
+      "uf": "PB",
+      "name": "Paraíba",
+      "gasolina": 6.42,
+      "etanol": 4.58,
+      "diesel": 6.32
+    },
+    {
+      "uf": "PR",
+      "name": "Paraná",
+      "gasolina": 6.21,
+      "etanol": 4.28,
+      "diesel": 6.11
+    },
+    {
+      "uf": "PE",
+      "name": "Pernambuco",
+      "gasolina": 6.47,
+      "etanol": 4.63,
+      "diesel": 6.37
+    },
+    {
+      "uf": "PI",
+      "name": "Piauí",
+      "gasolina": 6.62,
+      "etanol": 4.82,
+      "diesel": 6.52
+    },
+    {
+      "uf": "RJ",
+      "name": "Rio de Janeiro",
+      "gasolina": 6.36,
+      "etanol": 4.77,
+      "diesel": 6.26
+    },
+    {
+      "uf": "RN",
+      "name": "Rio Grande do Norte",
+      "gasolina": 6.51,
+      "etanol": 4.71,
+      "diesel": 6.41
+    },
+    {
+      "uf": "RS",
+      "name": "Rio Grande do Sul",
+      "gasolina": 6.24,
+      "etanol": 4.88,
+      "diesel": 6.14
+    },
+    {
+      "uf": "RO",
+      "name": "Rondônia",
+      "gasolina": 7.09,
+      "etanol": 5.29,
+      "diesel": 6.99
+    },
+    {
+      "uf": "RR",
+      "name": "Roraima",
+      "gasolina": 6.93,
+      "etanol": 5.33,
+      "diesel": 6.83
+    },
+    {
+      "uf": "SC",
+      "name": "Santa Catarina",
+      "gasolina": 6.19,
+      "etanol": 4.93,
+      "diesel": 6.09
+    },
+    {
+      "uf": "SP",
+      "name": "São Paulo",
+      "gasolina": 6.05,
+      "etanol": 4.05,
+      "diesel": 5.95
+    },
+    {
+      "uf": "SE",
+      "name": "Sergipe",
+      "gasolina": 6.57,
+      "etanol": 4.67,
+      "diesel": 6.47
+    },
+    {
+      "uf": "TO",
+      "name": "Tocantins",
+      "gasolina": 6.73,
+      "etanol": 4.97,
+      "diesel": 6.63
+    }
+  ]
+}

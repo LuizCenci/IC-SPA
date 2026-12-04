@@ -1,0 +1,42 @@
+.history-list {
+  max-width: 32rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.history-list ul {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li + li {
+  margin-top: 0.25rem;
+}
+
+.history-list button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.history-list li button {
+  width: 100%;
+  text-align: left;
+}
+
+.history-list button:hover {
+  background: #e1e6e1;
+}
+
+.history-list button.history-list__clear {
+  background: transparent;
+  color: var(--muted);
+}
