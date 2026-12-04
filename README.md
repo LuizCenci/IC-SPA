@@ -34,16 +34,16 @@ O foco do trabalho **não é a complexidade da aplicação**, e sim a qualidade 
 
 ## 3. Funcionalidades
 
-Funcionalidades planejadas para a primeira versão (MVP):
+Funcionalidades da primeira versão (MVP), todas entregues:
 
-- [ ] Cálculo do custo de combustível (distância × consumo × preço)
-- [ ] Opção de viagem de ida e volta
-- [ ] Inclusão de pedágios e custos extras (estacionamento, alimentação)
-- [ ] Divisão do custo total entre passageiros
-- [ ] Perfis de veículos pré-cadastrados (popular, sedan, SUV, moto) com consumo médio
-- [ ] Preço médio de referência do combustível por estado (base de dados em JSON)
-- [ ] Histórico das últimas simulações salvo no navegador (`localStorage`)
-- [ ] Layout responsivo com espaços reservados para anúncios
+- [x] Cálculo do custo de combustível (distância × consumo × preço)
+- [x] Opção de viagem de ida e volta
+- [x] Inclusão de pedágios e custos extras (estacionamento, alimentação)
+- [x] Divisão do custo total entre passageiros
+- [x] Perfis de veículos pré-cadastrados (popular, sedan, SUV, moto) com consumo médio
+- [x] Preço médio de referência do combustível por estado (base de dados em JSON)
+- [x] Histórico das últimas simulações salvo no navegador (`localStorage`)
+- [x] Layout responsivo com espaços reservados para anúncios
 
 ## 4. Tecnologias utilizadas
 
@@ -69,8 +69,8 @@ Aplicação 100% client-side, sem backend. Os dados de referência (preços de c
 ```
 Usuário ──► Navegador ──► SPA (React, arquivos estáticos no GitHub Pages)
                               │
-                              ├── src/domain/     regras de cálculo (funções puras, 100% testáveis)
-                              ├── src/components/ componentes de interface
+                              ├── src/domain/     regras de cálculo, validação, formatação e histórico (funções puras)
+                              ├── src/components/ componentes de interface (formulário, resultado, histórico, anúncios)
                               ├── src/data/       JSON com preços e perfis de veículos
                               └── localStorage    histórico de simulações
 ```
@@ -178,6 +178,10 @@ npm run test:coverage   # executa os testes com relatório de cobertura
 **Limite mínimo:** a cobertura de linhas, instruções, funções e ramificações deve ser de **no mínimo 80%**. Abaixo disso, o comando falha e, consequentemente, o job `testes` interrompe o pipeline.
 
 **Onde ver o relatório:** no CI, o resumo da cobertura aparece na página de execução do job `testes`, e o relatório completo (HTML, lcov e JSON) é publicado como artefato `coverage-report` (retido por 14 dias). Localmente, ele é gerado na pasta `coverage/`.
+
+**Suítes:** `src/domain/` (cálculo, validação, conversão de números, formatação, dados de referência e histórico), `src/components/` (formulário, resultado, histórico, cabeçalho, anúncios e rodapé) e `src/App.test.tsx` (integração). A cobertura atual fica em torno de 98% das linhas.
+
+**Testes E2E:** `e2e/simulacao.spec.ts` cobre o fluxo principal (simular uma viagem, ida e volta, histórico após recarregar e erro de validação).
 
 **Teste E2E (smoke test):** o **Playwright** abre o build de produção (`vite preview`, com `BASE_PATH=/IC-SPA/`) em um navegador Chromium e verifica que a página inicial carrega, com título e cabeçalho `RotaCerta` (`e2e/smoke.spec.ts`). No CI, o job `e2e` testa exatamente o artefato `rotacerta-dist` gerado pelo job `build`, e o deploy só ocorre se ele passar. Localmente: `npm run build` e depois `npm run test:e2e`.
 
