@@ -135,7 +135,7 @@ flowchart LR
     E --> D[deploy]
     S --> D
     D -. somente push na main .-> R[release]
-    D --> M[Monitoramento agendado]
+    D -.->|depois, por agendamento| M[Monitoramento]
     T -. coverage-report .-> CR[(Artefato)]
 ```
 
@@ -161,7 +161,7 @@ Os jobs são encadeados (`needs`): se um falha, os seguintes não executam. O `C
 | `pull_request`      | `main`, `develop` | Valida o PR antes do merge (checks obrigatórios)                        |
 | `workflow_dispatch` | qualquer          | Execução manual pela aba Actions                                        |
 
-O `CodeQL` roda nos mesmos eventos e também semanalmente (segundas, 06:00 UTC).
+O `CodeQL` roda em `push` e `pull_request` para `main` e `develop` e, também, semanalmente (segundas-feiras, 06:00 UTC).
 
 **Permissões e concorrência:** o workflow usa permissões mínimas por padrão (`contents: read`); jobs que precisam de mais declaram só o necessário (`pages: write` e `id-token: write` no `deploy`, `contents: write` no `release`, `pull-requests: write` no `revisao-dependencias`). Execuções antigas da mesma branch são canceladas quando chega um novo commit (`concurrency`), exceto na `main`, para que nenhum deploy seja interrompido.
 
@@ -272,10 +272,23 @@ São feitas **3 tentativas com 10 segundos de intervalo**, para evitar alertas p
 | ------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | Todas as tentativas falham e não há alerta aberto | Cria uma issue com o rótulo `monitoramento`, com URL, data/hora e link da execução |
 | Falha e já existe issue `monitoramento` aberta    | Adiciona um comentário na mesma issue (sem duplicar)                               |
-| Falha                                             | O workflow termina em **vermelho**                                                 |
 | Aplicação volta a responder e há issue aberta     | Comenta a recuperação e **fecha** a issue                                          |
 
+Em qualquer falha, o workflow também termina em **vermelho**.
+
 **Como demonstrar uma falha:** na aba Actions, abra o workflow `Monitoramento`, clique em **Run workflow** e informe no campo `url` um endereço inválido, por exemplo `https://luizcenci.github.io/IC-SPA/inexistente/`. Após as tentativas, o job fica vermelho e a issue é criada. Para ver a recuperação, execute novamente sem informar URL: a issue é comentada e fechada.
+
+O equivalente pela linha de comando (GitHub CLI):
+
+```bash
+# simula a falha
+gh workflow run Monitoramento -f url=https://luizcenci.github.io/IC-SPA/inexistente/
+```
+
+```bash
+# recuperação (usa vars.APP_URL)
+gh workflow run Monitoramento
+```
 
 **CI/CD × Monitoramento:**
 
@@ -284,7 +297,7 @@ São feitas **3 tentativas com 10 segundos de intervalo**, para evitar alertas p
 | Pergunta que responde | O código que vou publicar está correto e seguro?           | A aplicação que está no ar continua funcionando?                             |
 | Quando atua           | A cada commit, PR e merge                                  | De forma contínua e agendada, independente de mudanças no código             |
 | O que detecta         | Erros de código, testes, vulnerabilidades, falhas de build | Indisponibilidade, página quebrada, assets ausentes, problemas da plataforma |
-| Resultado da falha    | Bloqueia o merge ou o deploy                               | Abre issue e alerta o responsável                                            |
+| Resultado da falha    | Bloqueia o merge ou o deploy                               | Registra a falha no histórico e abre uma issue                               |
 
 O CI/CD garante a qualidade **antes** da entrega; o monitoramento observa a aplicação **depois** dela.
 
