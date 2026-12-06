@@ -10,3 +10,5 @@ export function formatNumber(value: number, fractionDigits = 2): string {
     maximumFractionDigits: fractionDigits,
   });
 }
+
+const variavelSemUso = 'demo';
