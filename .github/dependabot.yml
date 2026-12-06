@@ -28,3 +28,13 @@ updates:
       - dependencies
     commit-message:
       prefix: ci(deps)
+  - package-ecosystem: docker
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+    labels:
+      - dependencies
+    commit-message:
+      prefix: build(deps)
