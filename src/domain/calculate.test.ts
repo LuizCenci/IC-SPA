@@ -19,7 +19,7 @@ describe('calculateTripCost', () => {
       fuelCost: 240,
       tolls: 30,
       extraCosts: 0,
-      total: 270,
+      total: 999,
       perPerson: 135,
       perKm: 0.54,
     });
