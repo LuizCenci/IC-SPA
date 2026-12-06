@@ -60,8 +60,6 @@ Funcionalidades da primeira versão (MVP), todas entregues:
 | Hospedagem                   | GitHub Pages                                                 | Gratuito, sem cartão de crédito e integrado ao GitHub Actions                 |
 | Container (bônus)            | Docker + Nginx + GHCR                                        | Imagem da aplicação publicada no GitHub Container Registry                    |
 
-> A lista será atualizada conforme o projeto evoluir.
-
 ## 5. Arquitetura da aplicação
 
 Aplicação 100% client-side, sem backend. Os dados de referência (preços de combustível e perfis de veículos) ficam em arquivos JSON versionados junto ao código.
@@ -119,7 +117,7 @@ Fluxo de referência:
 Commit/PR → Qualidade → Testes ∥ Segurança → Build → E2E → Deploy → Release → Monitoramento
 ```
 
-O pipeline é o workflow `CI` (`.github/workflows/ci.yml`), complementado pelo workflow `CodeQL` (`codeql.yml`, análise SAST em paralelo) e pelo workflow `Monitoramento` (`monitor.yml`, depois que a aplicação está no ar).
+O pipeline é o workflow `CI` (`.github/workflows/ci.yml`), complementado pelo workflow `CodeQL` (`codeql.yml`, análise SAST em paralelo), pelo workflow `Docker` (`docker.yml`, imagem de container, [seção 14](#14-docker-opcional)) e pelo workflow `Monitoramento` (`monitor.yml`, depois que a aplicação está no ar).
 
 ```mermaid
 flowchart LR
@@ -206,9 +204,10 @@ Todas as ferramentas escolhidas são **gratuitas para repositórios públicos, n
 | --------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Análise de dependências           | `npm audit --audit-level=high`                  | Job `seguranca`                                                             | Já vem com o npm; falha o pipeline se houver vulnerabilidade alta ou crítica                                                                           |
 | Análise de dependências           | Dependency Review                               | Job `revisao-dependencias` (PRs)                                            | Bloqueia o PR que introduz dependência vulnerável (severidade moderada ou superior) antes de chegar à branch                                           |
-| Atualização de dependências       | Dependabot (`.github/dependabot.yml`)           | PRs semanais para `develop`                                                 | Mantém pacotes npm (agrupados) e GitHub Actions atualizados                                                                                            |
+| Atualização de dependências       | Dependabot (`.github/dependabot.yml`)           | PRs semanais para `develop`                                                 | Mantém pacotes npm (agrupados), GitHub Actions e imagens Docker atualizados                                                                            |
 | Identificação de vulnerabilidades | Dependabot alerts e security updates            | Configurações do repositório                                                | Alerta e abre PR de correção quando surge uma vulnerabilidade conhecida                                                                                |
 | SAST                              | CodeQL com `security-extended`                  | Workflow `CodeQL` (push, PR e semanal)                                      | Análise estática de código JavaScript/TypeScript; o conjunto estendido inclui mais consultas de segurança que o padrão. É check obrigatório no ruleset |
+| Vulnerabilidades da imagem        | Trivy                                           | Workflow `Docker`                                                           | Falha com vulnerabilidade alta ou crítica corrigível no sistema da imagem                                                                              |
 | Secret scanning                   | Gitleaks                                        | Job `seguranca` (commits do evento; histórico completo no semanal e manual) | Em push e PR varre os commits do evento; a varredura semanal (`schedule`) e o disparo manual percorrem todo o histórico                                |
 | Secret scanning                   | Secret scanning e push protection do GitHub     | Configurações do repositório                                                | Bloqueia o push que contém um segredo conhecido, antes mesmo do pipeline                                                                               |
 | Secrets e variáveis               | `GITHUB_TOKEN` efêmero, `vars.APP_URL`          | Workflows                                                                   | O token é gerado a cada execução e expira ao final; a URL monitorada fica em variável do repositório. **Nenhuma credencial está no código**            |
@@ -310,11 +309,52 @@ O CI/CD garante a qualidade **antes** da entrega; o monitoramento observa a apli
 
 ## 14. Docker (opcional)
 
-_(Em construção — Dockerfile multi-stage, imagem com Nginx publicada no GitHub Container Registry.)_
+A aplicação também é distribuída como imagem de container, publicada no GitHub Container Registry como `ghcr.io/luizcenci/ic-spa`.
+
+**`Dockerfile` multi-stage:**
+
+| Estágio | Imagem base                          | O que faz                                                                                  |
+| ------- | ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `build` | `node:22-alpine`                     | `npm ci` e `npm run build`, com a aplicação na raiz (`BASE_PATH=/`)                        |
+| final   | `nginxinc/nginx-unprivileged:alpine` | Recebe somente o `dist/` e serve os arquivos na porta 8080; Node e código-fonte ficam fora |
+
+**Cuidados adotados:** o container roda como usuário sem privilégios (UID 101), os pacotes do Alpine são atualizados no build, há `HEALTHCHECK`, rotas desconhecidas devolvem o `index.html`, o `index.html` não é mantido em cache e os arquivos de `assets/` (com hash no nome) são cacheados por um ano. O `.dockerignore` impede que `node_modules`, `.git` e arquivos `.env` entrem no contexto de build.
+
+**Executar a imagem publicada:**
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/luizcenci/ic-spa:latest
+```
+
+**Construir localmente:**
+
+```bash
+docker build -t rotacerta .
+docker run --rm -p 8080:8080 rotacerta
+```
+
+Em seguida, abra http://localhost:8080.
+
+**Integração no pipeline** (`.github/workflows/docker.yml`):
+
+1. o job `docker` constrói a imagem, analisa vulnerabilidades com **Trivy** (falha com severidade alta ou crítica que já tenha correção; o relatório vai para o Code scanning) e testa o container em execução. É check obrigatório nos PRs;
+2. o job `publicar-imagem` roda somente na `main` e envia a imagem ao GHCR com as tags `latest`, `X.Y.Z` (do `package.json`) e `sha-<commit>`, usando apenas o `GITHUB_TOKEN`.
 
 ## 15. Evidências
 
-_(Em construção — prints e links de execuções do pipeline, PRs, releases e monitoramento.)_
+Links para execuções, Pull Requests e releases reais deste repositório.
+
+| Critério                      | Evidência                                                                                                                                                                                                                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Git, branches e versionamento | [Rulesets de proteção](https://github.com/LuizCenci/IC-SPA/rules) · [PRs mergeados](https://github.com/LuizCenci/IC-SPA/pulls?q=is%3Apr+is%3Amerged) · [Releases](https://github.com/LuizCenci/IC-SPA/releases)                                                                                                                                                          |
+| Pipeline CI/CD                | [Execução completa na `main`](https://github.com/LuizCenci/IC-SPA/actions/runs/47423441440), da qualidade à release                                                                                                                                                                                                                                                      |
+| Qualidade de código           | [Lint quebrado interrompe o pipeline](https://github.com/LuizCenci/IC-SPA/actions/runs/47700153997) ([PR #26](https://github.com/LuizCenci/IC-SPA/pull/26), fechado sem merge)                                                                                                                                                                                           |
+| Testes automatizados          | [Teste quebrado impede build e deploy](https://github.com/LuizCenci/IC-SPA/actions/runs/47700144015) ([PR #25](https://github.com/LuizCenci/IC-SPA/pull/25), fechado sem merge) · artefato `coverage-report` em [cada execução](https://github.com/LuizCenci/IC-SPA/actions/runs/47423441440)                                                                            |
+| Segurança                     | [Gitleaks bloqueia um segredo falso](https://github.com/LuizCenci/IC-SPA/actions/runs/47700177069) ([PR #27](https://github.com/LuizCenci/IC-SPA/pull/27), fechado sem merge) · [Workflow CodeQL](https://github.com/LuizCenci/IC-SPA/actions/workflows/codeql.yml) · [PRs do Dependabot](https://github.com/LuizCenci/IC-SPA/pulls?q=is%3Apr+author%3Aapp%2Fdependabot) |
+| Build e artefatos             | Artefato `rotacerta-dist` na [execução do CI](https://github.com/LuizCenci/IC-SPA/actions/runs/47423441440) · `.zip` e SBOM na [release v1.0.0](https://github.com/LuizCenci/IC-SPA/releases/tag/v1.0.0)                                                                                                                                                                 |
+| Deploy                        | [Aplicação publicada](https://luizcenci.github.io/IC-SPA/) · job `deploy` na [execução da `main`](https://github.com/LuizCenci/IC-SPA/actions/runs/47423441440)                                                                                                                                                                                                          |
+| Monitoramento                 | [Histórico de execuções](https://github.com/LuizCenci/IC-SPA/actions/workflows/monitor.yml) · [Issue aberta e fechada automaticamente](https://github.com/LuizCenci/IC-SPA/issues/29)                                                                                                                                                                                    |
+| Docker (bônus)                | [Workflow Docker](https://github.com/LuizCenci/IC-SPA/actions/workflows/docker.yml) · [PR da containerização](https://github.com/LuizCenci/IC-SPA/pull/24)                                                                                                                                                                                                               |
 
 ---
 
