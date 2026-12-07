@@ -472,7 +472,7 @@ Clique em um tema para ver as imagens.
 
 **Imagem publicada no GitHub Container Registry**
 
-<img src="docs/evidencias/15-ghcr.png" alt="Imagem publicada no GitHub Container Registry" width="500">
+![Imagem publicada no GitHub Container Registry](docs/evidencias/15-ghcr.png)
 
 </details>
 
