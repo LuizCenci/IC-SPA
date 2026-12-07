@@ -356,6 +356,126 @@ Links para execuções, Pull Requests e releases reais deste repositório.
 | Monitoramento                 | [Histórico de execuções](https://github.com/LuizCenci/IC-SPA/actions/workflows/monitor.yml) · [Issue aberta e fechada automaticamente](https://github.com/LuizCenci/IC-SPA/issues/29)                                                                                                                                                                                    |
 | Docker (bônus)                | [Workflow Docker](https://github.com/LuizCenci/IC-SPA/actions/workflows/docker.yml) · [PR da containerização](https://github.com/LuizCenci/IC-SPA/pull/24)                                                                                                                                                                                                               |
 
+### Capturas de tela
+
+Clique em um tema para ver as imagens.
+
+<details>
+<summary>Aplicação publicada</summary>
+
+**Aplicação no computador**
+
+<img src="docs/evidencias/app-desktop.png" alt="Aplicação no computador" width="600">
+
+**Aplicação no celular**
+
+<img src="docs/evidencias/app-mobile.png" alt="Aplicação no celular" width="280">
+
+</details>
+
+<details>
+<summary>Git, branches e versionamento</summary>
+
+**Rulesets de proteção**
+
+![Rulesets de proteção](docs/evidencias/01-branches-rulesets.png)
+
+**Regras da branch main**
+
+![Regras da branch main](docs/evidencias/01b-ruleset-main.png)
+
+**Regras da branch develop**
+
+![Regras da branch develop](docs/evidencias/01c-ruleset-develop.png)
+
+**Release v1.1.0**
+
+![Release v1.1.0](docs/evidencias/11-release.png)
+
+</details>
+
+<details>
+<summary>Pipeline CI/CD</summary>
+
+**CI aprovado no Pull Request #30**
+
+![CI aprovado no Pull Request #30](docs/evidencias/02-pr-checks-verdes.png)
+
+**Pipeline completo na main**
+
+![Pipeline completo na main](docs/evidencias/03-pipeline-main.png)
+
+</details>
+
+<details>
+<summary>Testes e qualidade</summary>
+
+**Resumo de testes e cobertura**
+
+![Resumo de testes e cobertura](docs/evidencias/04-cobertura.png)
+
+**Pipeline interrompido por teste quebrado**
+
+![Pipeline interrompido por teste quebrado](docs/evidencias/05-pr-bloqueado-teste.png)
+
+**Pipeline interrompido por erro de lint**
+
+![Pipeline interrompido por erro de lint](docs/evidencias/06-pr-bloqueado-lint.png)
+
+</details>
+
+<details>
+<summary>Segurança</summary>
+
+**Gitleaks bloqueando um segredo falso**
+
+![Gitleaks bloqueando um segredo falso](docs/evidencias/07-segredo-bloqueado.png)
+
+**Code scanning sem alertas**
+
+![Code scanning sem alertas](docs/evidencias/08-codeql.png)
+
+**Pull Requests do Dependabot**
+
+![Pull Requests do Dependabot](docs/evidencias/09-dependabot.png)
+
+</details>
+
+<details>
+<summary>Build, artefatos e deploy</summary>
+
+**Artefatos da execução**
+
+![Artefatos da execução](docs/evidencias/10-artefato.png)
+
+**Histórico de deploys no GitHub Pages**
+
+![Histórico de deploys no GitHub Pages](docs/evidencias/12-deploy-pages.png)
+
+</details>
+
+<details>
+<summary>Monitoramento</summary>
+
+**Histórico do monitoramento**
+
+![Histórico do monitoramento](docs/evidencias/13-monitor-historico.png)
+
+**Issue aberta e fechada automaticamente**
+
+![Issue aberta e fechada automaticamente](docs/evidencias/14-monitor-issue.png)
+
+</details>
+
+<details>
+<summary>Docker</summary>
+
+**Imagem publicada no GitHub Container Registry**
+
+<img src="docs/evidencias/15-ghcr.png" alt="Imagem publicada no GitHub Container Registry" width="500">
+
+</details>
+
 ---
 
 ## Como executar localmente
